@@ -1,29 +1,83 @@
 ```mermaid
-
 classDiagram
-    class Pedido {
+    class Cliente {
+      +id
+      +nome
+      +documento
+      +contato
+    }
+
+    class Atendente {
+      +id
+      +nome
+      +matricula
+    }
+
+    class Marca {
+      +id
+      +nome
+    }
+
+    class Modelo {
+      +id
+      +nome
+    }
+
+    class Veiculo {
+      +placa
+      +kmAtual
+      +anoFabricacao
+      +anoModelo
+    }
+
+    class Apolice {
       +numero
-      +data
+      +dataEmissao
+      +dataVencimento
+      +valorTotal
+      +situacao
     }
 
-    class ItemDePedido {
-      +quantidade
-      +precoUnitario
+    class Parcela {
+      +numero
+      +dataEmissao
+      +dataVencimento
+      +valor
+      +dataPagamento
+      +valorPago
+      +situacao
     }
 
-    class Produto {
-      +codigo
+    class Sinistro {
+      +id
       +descricao
-      +precoLista
+      +data
+      +local
     }
 
-    %% Composição: Pedido compõe Itens (1..20)
-    Pedido "1" *-- "1..20" ItemDePedido : contém
+    class Dano {
+      +id
+      +descricao
+      +valorEstimado
+    }
 
-    %% Associação: cada ItemDePedido refere 1 Produto; um Produto pode estar em vários Itens
-    ItemDePedido "1" --> "1" Produto : refere
+    %% Titularidade e vínculo com veículo
+    Cliente "1" --> "0..*" Veiculo : possui
+    Cliente "1" --> "0..*" Apolice : titular
+    Veiculo "1" --> "0..*" Apolice : segurado
 
-    %% Notas de regras
-    note for Pedido "Um Pedido deve ter entre 1 e 20 itens."
-    note for ItemDePedido "Cada Item pertence a 1 Pedido e refere 1 Produto (exatamente)."
+    %% Emissão
+    Atendente "1" --> "0..*" Apolice : emite
+
+    %% Pagamento
+    Apolice "1" *-- "1..4" Parcela : parcela
+
+    %% Sinistros e danos
+    Apolice "1" --> "0..*" Sinistro : gera
+    Sinistro "1" --> "0..*" Dano : produz
+    Dano "0..*" --> "1" Veiculo : afeta
+
+    %% Modelo/Marca
+    Veiculo "*" --> "1" Modelo
+    Modelo "*" --> "1" Marca
 ```
