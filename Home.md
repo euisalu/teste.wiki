@@ -1,24 +1,57 @@
 ```mermaid
 classDiagram
-    class Usuario {
-      +login
-      +senha
+    %% ===== Classes de domínio =====
+    class Pacote {
+      id
+      peso
     }
 
-    class Tarefa {
-      +nome
-      +prioridade: real
-      +dataLimite: Date
-      +percentualConcluido: real
-      +detalhamento
+    class Localidade {
+      id
+      nome
+      facilidades
     }
 
-    class ItemExecucao {
-      +percentual: real
-      +descricao
-      +dataExecucao: Date
+    class Rota {
+      id
+      comprimento
     }
 
-    Usuario "1" --> "0..*" Tarefa : possui
-    Tarefa "1" *-- "1..*" ItemExecucao : compostaPor
+    class MeioTransporte {
+      id
+      cargaMaxima
+    }
+    class Trem
+    class Aviao
+    class Caminhao
+
+    class TrechoTransporte {
+      id
+      ordem
+      dataHoraSaida
+      dataHoraChegada
+    }
+
+    %% ===== Herança (tipos de transporte) =====
+    MeioTransporte <|-- Trem
+    MeioTransporte <|-- Aviao
+    MeioTransporte <|-- Caminhao
+
+    %% ===== Relacionamentos =====
+    %% Localidades vizinhas ligadas por Rotas (grafo)
+    Localidade "1" -- "0..*" Rota : origem
+    Localidade "1" -- "0..*" Rota : destino
+
+    %% Posição atual do pacote
+    Pacote "0..*" --> "1" Localidade : posicaoAtual
+
+    %% Pacote é movimentado por vários trechos
+    Pacote "1" --> "1..*" TrechoTransporte : compostoPor
+
+    %% Cada trecho vai de uma localidade a outra
+    TrechoTransporte "1" --> "1" Localidade : origem
+    TrechoTransporte "1" --> "1" Localidade : destino
+
+    %% E usa um meio de transporte específico
+    TrechoTransporte "1" --> "1" MeioTransporte : usa
 ```
