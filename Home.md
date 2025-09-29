@@ -1,4 +1,4 @@
-///mermaid
+```mermaid
 
 classDiagram
     class Pedido {
@@ -26,4 +26,4 @@ classDiagram
     %% Notas de regras
     note for Pedido "Um Pedido deve ter entre 1 e 20 itens."
     note for ItemDePedido "Cada Item pertence a 1 Pedido e refere 1 Produto (exatamente)."
-///
+```
