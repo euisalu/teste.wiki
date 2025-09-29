@@ -1,36 +1,24 @@
 ```mermaid
 classDiagram
     class Usuario {
-      id
-      nome
-      email
-      senhaHash
-      perfil
+      +login
+      +senha
     }
 
     class Tarefa {
-      id
-      nome
-      prioridade: float
-      dataLimite: Date
-      percentualConcluido: int
-      detalhamento
-      status: Status
+      +nome
+      +prioridade: real
+      +dataLimite: Date
+      +percentualConcluido: real
+      +detalhamento
     }
 
     class ItemExecucao {
-      id
-      percentual: int
-      descricao
-      dataExecucao: Date
-    }
-
-    class Status {
-      <<enumeration>>
-      ABERTA
-      EM_ANDAMENTO
-      CONCLUIDA
+      +percentual: real
+      +descricao
+      +dataExecucao: Date
     }
 
     Usuario "1" --> "0..*" Tarefa : possui
-    Tarefa "1" *-- "0..*" ItemExecuca
+    Tarefa "1" *-- "1..*" ItemExecucao : compostaPor
+```
