@@ -32,7 +32,6 @@ classDiagram
     Usuario "1" --> "0..*" Tarefa : cria/éResponsavelPor
     Tarefa "1" *-- "0..*" ItemExecucao : compostaPor
 
-    %% ==== Notas/Regras ====
-    note for Tarefa "Quando percentualConcluido == 100% → status = CONCLUIDA (pode ir para lista de concluídas ou ser removida)."
+    %% ==== Notas/Regras ====  note for Tarefa "Quando percentualConcluido == 100% → status = CONCLUIDA (pode ir para lista de concluídas ou ser removida)."
     note for ItemExecucao "Item registra parte do progresso: percentual, descrição e data quando concluído."
 ```
